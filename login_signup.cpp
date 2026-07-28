@@ -25,7 +25,6 @@ public:
             return;
         }
 
-        // Standard, robust way to read formatted file data
         while (getline(file, userName, '*') &&
                getline(file, Email, '*') &&
                getline(file, password, '\n')) {
@@ -39,7 +38,7 @@ public:
                 } else {
                     cout << "Password is incorrect.." << endl;
                 }
-                break; // Stop loop once user is found
+                break;
             }
         }
 
@@ -93,10 +92,9 @@ public:
                 cout << "Enter your new password: ";
                 cin >> newPassword;
 
-                // Write the updated password to the temp file
                 tempFile << userName << "*" << Email << "*" << newPassword << endl;
             } else {
-                // Keep existing user records intact
+
                 tempFile << userName << "*" << Email << "*" << password << endl;
             }
         }
@@ -104,7 +102,6 @@ public:
         file.close();
         tempFile.close();
 
-        // Replace original database file with updated temporary file
         remove("loginData.txt");
         rename("temp.txt", "loginData.txt");
 
